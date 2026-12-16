@@ -8,6 +8,7 @@ type AppFooterProps = {
 };
 
 export const AppFooter = ({
+  // oxlint-disable-next-line react/purity -- année courante en valeur par défaut, sans effet de bord
   year = new Date().getFullYear(),
   version = packageJson.version,
 }: AppFooterProps) => (

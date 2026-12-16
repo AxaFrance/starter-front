@@ -206,7 +206,8 @@ Integre les constats pertinents puis relance les controles impactes.
 7. Implementer feature par feature le changement minimal compatible avec les
    APIs existantes, en ne lancant que les tests de la feature.
 8. Executer une validation ciblee pendant les iterations, puis une seule fois
-   a la fin le lint, les tests, les E2E complets et le build.
+   a la fin le lint, la verification du formatage (`npm run format:check`), les
+   tests, les E2E complets et le build.
 
 En cas de contradiction ou d'information manquante dans les specifications,
 signale-la et demande une clarification. Ne resous pas une ambiguite
