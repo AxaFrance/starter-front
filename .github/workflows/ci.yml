@@ -44,7 +44,18 @@ jobs:
         run: npx oxfmt --config ./config/.oxfmtrc.json --no-error-on-unmatched-pattern .github/skills
 
       - run: npm run format:check
-      - run: npm test
+      - run: npm run test:coverage
+
+      - name: Remap coverage to theme templates
+        run: node .github/workflows/scripts/remap-theme-coverage.cjs ${{ matrix.theme }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.theme }}
+          path: coverage/lcov-${{ matrix.theme }}.info
+          if-no-files-found: error
+          retention-days: 1
+
       - run: npm run build
 
       - name: Get Playwright version
@@ -74,6 +85,45 @@ jobs:
           name: playwright-report-${{ matrix.theme }}
           path: playwright-report/
           retention-days: 7
+
+  sonar:
+    name: SonarCloud
+    needs: ci
+    if: github.event.pull_request.head.repo.full_name == github.repository ||
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Historique complet pour le blame et la détection du nouveau code.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Sans génération de thème : seul le code versionné (dont themes/) est analysé.
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: coverage-*
+          path: coverage
+          merge-multiple: true
+
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Needed to get PR information, if any
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=axaguildev
+            -Dsonar.projectKey=axaguildev_starter-front
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov-client.info,coverage/lcov-prospect.info,coverage/lcov-distributeur.info
 
   ci-ok:
     name: CI OK
