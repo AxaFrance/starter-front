@@ -46,6 +46,7 @@ Lors d'une generation de parcours, l'agent `technical-implementation` ne modifie
 - `npm run format:check` : verifie le formatage sans modifier les fichiers.
 - `npm test` : execute les tests unitaires avec Vitest.
 - `npm run test:watch` : lance Vitest en mode watch.
+- `npm run test:coverage` : execute les tests unitaires et genere la couverture (`coverage/lcov.info`).
 - `npm run e2e` : execute les tests E2E avec Playwright.
 - `npm run e2e:ui` : lance Playwright avec l'interface interactive.
 - `npm run e2e:debug` : lance Playwright en mode debug.
@@ -226,6 +227,7 @@ Avantages :
 - Les controles d'accessibilite Axe critiques sont priorises dans les specs Playwright E2E.
 - Pour lancer tous les tests : `npm test`
 - Pour travailler en mode watch : `npm run test:watch`
+- Pour mesurer la couverture : `npm run test:coverage`
 
 ## Tests E2E (Playwright)
 
@@ -288,7 +290,15 @@ La configuration Sonar est définie dans `sonar-project.properties`.
 - Sources analysées : `index.html`, `src/`, `mocks/`, `config/` et les templates de `themes/`.
 - Tests : tests unitaires sous `src/` et `themes/`, plus les specs et helpers E2E sous `e2e/` et `themes/*/e2e/`.
 - Les rapports (`coverage/`, `playwright-report/`, `test-results/`), les tests et le worker MSW généré sont exclus de l'analyse du code source.
-- Les templates, mocks, tests et fichiers générés sont exclus du calcul de couverture Vitest.
+- La configuration, les mocks, les tests et les fichiers générés sont exclus du calcul de couverture Vitest.
+
+### SonarCloud dans la CI du starter
+
+Le job `sonar` de `.github/workflows/ci.yml` analyse le projet `axaguildev_starter-front` (organisation `axaguildev`) après la réussite des trois thèmes. Il s'exécute sur `main` et sur les PR issues du dépôt, mais pas sur celles venant de forks, qui n'ont pas accès au secret `SONAR_TOKEN`. Pour les PR Dependabot, le secret `SONAR_TOKEN` doit aussi être défini dans les secrets Dependabot du dépôt.
+
+- Chaque job de thème lance `npm run test:coverage`, puis `.github/workflows/scripts/remap-theme-coverage.cjs` rattache la couverture des fichiers générés dans `src/` à leurs modèles dans `themes/`.
+- Le job `sonar` installe les dépendances sans générer de thème, fusionne les trois rapports et analyse uniquement le code versionné.
+- L'organisation et la clé du projet sont passées par la CI : `sonar-project.properties` reste un modèle à compléter dans les projets générés.
 
 ## Tests d'accessibilité avec Axe Core
 
