@@ -93,7 +93,7 @@ Pour un projet utilisant le starter, n'activez pas ce flag: l'installation stand
 
 ## Outils de developpement
 
-- TypeScript 7 (`tsc`, alias npm `@typescript/native`) pour le build. L'alias `typescript` pointe vers `@typescript/typescript6` pour les outils qui utilisent encore l'API JavaScript de TypeScript 6 (`tsc6`).
+- TypeScript 7 pour la vérification des types et le build.
 - Oxlint (`config/.oxlintrc.json`) pour le linting JS/TypeScript/React, y compris les regles des hooks et du React Compiler. Desactivation ciblee d'une regle : `// oxlint-disable-next-line <regle> -- <justification>`.
 - Stylelint pour le linting CSS/SCSS.
 - Oxfmt (`config/.oxfmtrc.json`) pour le formatage, compatible Prettier. `package-lock.json` et les fichiers ignores par `.gitignore` sont exclus.
