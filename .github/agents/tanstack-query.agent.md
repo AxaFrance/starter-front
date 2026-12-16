@@ -54,4 +54,4 @@ notamment `QueryClient`, `useQuery`, `useMutation` et
 2. Inspecter le `QueryClient`, les providers et les conventions existantes.
 3. Implementer la plus petite couche TanStack Query necessaire.
 4. Ajouter un test cible pour chaque etat ou transition modifie.
-5. Executer les tests concernes, le typecheck et le lint.
+5. Executer les tests concernes, le typecheck, le lint et `npm run format:check`.

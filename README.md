@@ -7,10 +7,10 @@ Base de projet React avec Vite, TypeScript et outillage de qualite.
 Les fichiers de configuration du projet sont centralises dans `config/`.
 
 - `config/vite.config.ts`
-- `config/eslint.config.js`
+- `config/.oxlintrc.json`
 - `config/tsconfig.app.json`
 - `config/tsconfig.node.json`
-- `config/.prettierrc.json`
+- `config/.oxfmtrc.json`
 - `config/commitlint.config.cjs`
 - `config/plopfile.cjs`
 - `config/setupTest.ts`
@@ -38,9 +38,9 @@ Lors d'une generation de parcours, l'agent `technical-implementation` ne modifie
 - `npm run build:mock` : genere un build avec `VITE_MSW=true`.
 - `npm run preview` : previsualise le build localement.
 - `npm run preview:mock` : previsualise le build avec `VITE_MSW=true`.
-- `npm run lint` : execute ESLint sur le projet.
+- `npm run lint` : execute Oxlint sur le projet.
 - `npm run lint:styles` : execute Stylelint sur les fichiers CSS/SCSS du projet et des themes.
-- `npm run format` : formate le code avec Prettier.
+- `npm run format` : formate le code avec Oxfmt.
 - `npm run format:check` : verifie le formatage sans modifier les fichiers.
 - `npm test` : execute les tests unitaires avec Vitest.
 - `npm run test:watch` : lance Vitest en mode watch.
@@ -91,11 +91,11 @@ Pour un projet utilisant le starter, n'activez pas ce flag: l'installation stand
 
 ## Outils de developpement
 
-- ESLint pour le linting.
+- Oxlint (`config/.oxlintrc.json`) pour le linting JS/TypeScript/React, y compris les regles des hooks et du React Compiler. Desactivation ciblee d'une regle : `// oxlint-disable-next-line <regle> -- <justification>`.
 - Stylelint pour le linting CSS/SCSS.
-- Prettier pour le formatage.
+- Oxfmt (`config/.oxfmtrc.json`) pour le formatage, compatible Prettier. `package-lock.json` et les fichiers ignores par `.gitignore` sont exclus.
 - PostCSS (`postcss-import`, `@csstools/postcss-global-data`, `postcss-preset-env`, `cssnano`) pour le pipeline CSS.
-- lint-staged pour valider automatiquement les fichiers modifies avant commit.
+- lint-staged pour formater (Oxfmt) et linter (Oxlint, Stylelint) automatiquement les fichiers modifies avant commit.
 - Husky pour les hooks Git (a initialiser une fois le depot Git cree).
 - commitlint pour valider le format des messages de commit.
 - Vitest + Testing Library pour les tests unitaires React (environnement `jsdom`).
@@ -429,7 +429,7 @@ Exemples valides:
 
 - `feat: add login page`
 - `fix: handle null response in api client`
-- `chore: update eslint config`
+- `chore: update oxlint config`
 
 Exemples invalides:
 

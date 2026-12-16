@@ -53,5 +53,5 @@ Testing Library, `jest-dom`, `vitest-axe` et les handlers MSW existants.
    avant d'ecrire ou de modifier un test.
 3. Choisir le niveau de test et les queries les plus proches de l'usage reel.
 4. Implementer le test cible avec des donnees et providers isoles.
-5. Executer le test concerne, puis le typecheck et le lint si la modification
-   le justifie.
+5. Executer le test concerne, puis le typecheck, le lint et
+   `npm run format:check` si la modification le justifie.

@@ -165,6 +165,7 @@ Pendant les itérations, exécute seulement les tests ciblés (Playwright limit�
 à `--project=chromium`). À la fin, exécute une fois les gates du dépôt :
 
 - `npm run lint`
+- `npm run format:check`
 - `npm run lint:styles` si du CSS/SCSS a changé
 - `npm test`
 - `npm run e2e`

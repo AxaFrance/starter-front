@@ -60,4 +60,4 @@ les specifications demandent une validation de donnees.
 2. Inspecter les composants de formulaire deja utilises dans le projet.
 3. Proposer l'integration React Hook Form la plus simple compatible.
 4. Ajouter un test cible pour chaque comportement de formulaire modifie.
-5. Executer le test cible, le typecheck et le lint concernes.
+5. Executer le test cible, le typecheck, le lint et `npm run format:check`.
