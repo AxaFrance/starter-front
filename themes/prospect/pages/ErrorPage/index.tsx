@@ -1,4 +1,4 @@
-import { ErrorPage as ErrorPageDS, tagVariants } from '@axa-fr/canopee-react/{{theme}}';
+import { ErrorPage as ErrorPageDS, tagVariants } from '@axa-fr/canopee-react/prospect';
 
 const headingProps = {
   title: 'Erreur technique',

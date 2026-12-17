@@ -14,14 +14,16 @@ vi.mock('@axa-fr/canopee-react/prospect', async (importOriginal) => {
 import { MainLayout } from '../';
 
 describe('MainLayout', () => {
-  it('renders the application title', () => {
+  it('renders app name and header actions', () => {
     render(
       <MemoryRouter>
         <MainLayout title="Test Title" />
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole('heading', { name: 'Test Title' })).toBeInTheDocument();
+    expect(screen.getByText('Test Title')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mon action' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Ouvrir le menu' }).length).toBeGreaterThan(0);
   });
 
   it('renders outlet for nested routes', () => {

@@ -99,7 +99,6 @@ module.exports = function (plop) {
         name: 'theme',
         message: 'Quel thème du Design System Axa souhaitez-vous utiliser ?',
         choices: [
-          { name: 'Client', value: 'client' },
           { name: 'Prospect', value: 'prospect' },
           { name: 'Distributeur', value: 'distributeur' },
         ],
@@ -109,11 +108,7 @@ module.exports = function (plop) {
       const repoRoot = path.resolve(plop.getPlopfilePath(), '..');
       const skillPlugin =
         answers.theme === 'distributeur' ? 'canopee-distributeur' : 'canopee-prospect-client';
-      const commonTheme = ['client', 'prospect'].includes(answers.theme) ? 'client-prospect' : null;
-      const sourcePaths = [
-        ...(commonTheme ? [path.join(repoRoot, 'themes', commonTheme)] : []),
-        path.join(repoRoot, 'themes', answers.theme),
-      ];
+      const sourcePaths = [path.join(repoRoot, 'themes', answers.theme)];
       const prospectResources =
         answers.theme === 'prospect'
           ? [

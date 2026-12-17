@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        theme: [client, prospect, distributeur]
+        theme: [prospect, distributeur]
     steps:
       - uses: actions/checkout@v4
 
@@ -39,10 +39,6 @@ jobs:
 
       - run: npm run lint
       - run: npm run lint:styles
-      # Les skills téléchargés par le postinstall ne sont pas formatés à la source.
-      - name: Format downloaded skills
-        run: npx oxfmt --config ./config/.oxfmtrc.json --no-error-on-unmatched-pattern .github/skills
-
       - run: npm run format:check
       - run: npm run test:coverage
 
@@ -86,6 +82,48 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
+  generated:
+    name: Generated project (${{ matrix.theme }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [prospect, distributeur]
+    env:
+      # Installation standard : le projet est finalisé comme chez un utilisateur du starter.
+      AXA_KEEP_THEMES: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install (${{ matrix.theme }})
+        run: npm ci --theme=${{ matrix.theme }}
+
+      - name: Check finalized project
+        run: |
+          test ! -e themes
+          test ! -e .github/workflows
+          test ! -e config/plopfile.cjs
+          test ! -e config/postinstall-customize.cjs
+          grep -q "thème ${{ matrix.theme }}" README.md
+          if grep -q '{{theme}}' README.md; then
+            echo "README.md contient encore le token {{theme}}." >&2
+            exit 1
+          fi
+
+      - run: npm run lint
+      - run: npm run lint:styles
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+
   sonar:
     name: SonarCloud
     needs: ci
@@ -123,13 +161,15 @@ jobs:
           args: >
             -Dsonar.organization=axaguildev
             -Dsonar.projectKey=axaguildev_starter-front
-            -Dsonar.javascript.lcov.reportPaths=coverage/lcov-client.info,coverage/lcov-prospect.info,coverage/lcov-distributeur.info
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov-prospect.info,coverage/lcov-distributeur.info
 
   ci-ok:
     name: CI OK
     if: always()
-    needs: ci
+    needs: [ci, generated]
     runs-on: ubuntu-latest
     steps:
-      - name: Check matrix result
-        run: test "${{ needs.ci.result }}" = "success"
+      - name: Check matrix results
+        run: |
+          test "${{ needs.ci.result }}" = "success"
+          test "${{ needs.generated.result }}" = "success"
