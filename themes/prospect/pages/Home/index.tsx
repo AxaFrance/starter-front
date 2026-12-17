@@ -1,4 +1,4 @@
-import { Heading } from '@axa-fr/canopee-react/{{theme}}';
+import { Heading } from '@axa-fr/canopee-react/prospect';
 
 export const Home = () => (
   <section className="subgrid">

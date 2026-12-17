@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       matrix:
-        theme: [client, prospect, distributeur]
+        theme: [prospect, distributeur]
     steps:
       - uses: actions/checkout@v4
 
@@ -63,7 +63,7 @@ jobs:
       - name: Assemble site
         run: |
           for dir in _site/demo-*; do mv "$dir" "_site/${dir#_site/demo-}"; done
-          cp -r _site/client/fonts _site/fonts
+          cp -r _site/prospect/fonts _site/fonts
           cp .github/pages/index.html .github/pages/404.html .github/pages/logo-axa.svg _site/
 
       - uses: actions/upload-pages-artifact@v3

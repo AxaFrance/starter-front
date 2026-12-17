@@ -1,6 +1,6 @@
 ---
 name: design-system-expert
-description: 'Auditeur en lecture seule de la conformité Canopée : composants, variantes, layouts, navigation et tokens pour les thèmes Prospect, Client et Distributeur. À déléguer avant le choix des APIs puis après une modification d’interface AXA.'
+description: 'Auditeur en lecture seule de la conformité Canopée : composants, variantes, layouts, navigation et tokens pour les thèmes Prospect et Distributeur. À déléguer avant le choix des APIs puis après une modification d’interface AXA.'
 tools: [read, search]
 user-invocable: false
 ---
@@ -17,7 +17,10 @@ Détermine le thème à partir du choix utilisateur, de la configuration du proj
 ou des imports réellement utilisés. Ne le devine pas si les indices se
 contredisent.
 
-- Prospect ou Client : lis `.github/skills/canopee-prospect-client/SKILL.md`.
+- Prospect : lis `.github/skills/canopee-prospect-client/SKILL.md`. Ce skill
+  couvre aussi l'ancien thème Client, qui n'est plus proposé par le starter :
+  n'applique que les consignes Prospect et signale tout import de
+  `@axa-fr/canopee-react/client` ou `@axa-fr/canopee-css/client`.
 - Distributeur ou Collaborateur : lis
   `.github/skills/canopee-distributeur/SKILL.md` si ce fichier est présent.
 - Si le thème est inconnu ou si son skill n'est pas installé, signale-le. Ne

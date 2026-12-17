@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
-const VALID_THEMES = new Set(['client', 'prospect', 'distributeur']);
+const VALID_THEMES = new Set(['prospect', 'distributeur']);
 
 function isKeepThemesEnabled() {
   return ['true', '1'].includes(
@@ -41,7 +41,7 @@ function findGeneratedTheme(repoRoot) {
       }
 
       const content = fs.readFileSync(entryPath, 'utf8');
-      const match = content.match(/@axa-fr\/canopee-react\/(client|prospect|distributeur)/);
+      const match = content.match(/@axa-fr\/canopee-react\/(prospect|distributeur)/);
 
       if (match) {
         return match[1];

@@ -1,11 +1,10 @@
-// Rattache la couverture des fichiers générés dans src/ à leurs modèles versionnés dans themes/,
-// en reproduisant l'ordre de copie de config/plopfile.cjs (thème spécifique prioritaire sur le commun).
+// Rattache la couverture des fichiers générés dans src/ à leurs modèles versionnés dans themes/<theme>/,
+// copiés par config/plopfile.cjs.
 // Usage : node remap-theme-coverage.cjs <theme> [lcov source] [lcov cible]
 const fs = require('node:fs');
 const path = require('node:path');
 
-const SHARED_THEME = { client: 'client-prospect', prospect: 'client-prospect' };
-const THEMES = ['client', 'prospect', 'distributeur'];
+const THEMES = ['prospect', 'distributeur'];
 
 const [theme, input = 'coverage/lcov.info', output = `coverage/lcov-${theme}.info`] =
   process.argv.slice(2);
@@ -16,33 +15,30 @@ if (!THEMES.includes(theme)) {
 }
 
 const repoRoot = process.cwd();
-const templateRoots = [theme, SHARED_THEME[theme]].filter(Boolean).map((name) => `themes/${name}`);
+const templateRoot = `themes/${theme}`;
 
 const toPosix = (value) => value.split(path.sep).join('/');
 
 function findTemplate(generatedPath) {
   const relativePath = toPosix(path.relative('src', generatedPath));
-  const generatedContent = fs.readFileSync(path.join(repoRoot, generatedPath), 'utf8');
+  const templatePath = `${templateRoot}/${relativePath}`;
+  const absoluteTemplatePath = path.join(repoRoot, templatePath);
 
-  for (const templateRoot of templateRoots) {
-    const templatePath = `${templateRoot}/${relativePath}`;
-    const absoluteTemplatePath = path.join(repoRoot, templatePath);
-
-    if (fs.existsSync(absoluteTemplatePath)) {
-      const templateContent = fs
-        .readFileSync(absoluteTemplatePath, 'utf8')
-        .split('{{theme}}')
-        .join(theme);
-
-      if (templateContent !== generatedContent) {
-        throw new Error(`${generatedPath} ne correspond plus à son modèle ${templatePath}.`);
-      }
-
-      return templatePath;
-    }
+  if (!fs.existsSync(absoluteTemplatePath)) {
+    return null;
   }
 
-  return null;
+  const generatedContent = fs.readFileSync(path.join(repoRoot, generatedPath), 'utf8');
+  const templateContent = fs
+    .readFileSync(absoluteTemplatePath, 'utf8')
+    .split('{{theme}}')
+    .join(theme);
+
+  if (templateContent !== generatedContent) {
+    throw new Error(`${generatedPath} ne correspond plus à son modèle ${templatePath}.`);
+  }
+
+  return templatePath;
 }
 
 let remapped = 0;

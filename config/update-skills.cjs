@@ -44,31 +44,38 @@ function fetchPluginSkillFromRepo(skillPlugin, pluginSkillTargetPath) {
   }
 }
 
+// Only skills downloaded from the Design System are updated; other skills belong to this starter.
+const DESIGN_SYSTEM_SKILL_PREFIX = 'canopee-';
+const NO_SKILL_MESSAGE =
+  'No Canopée skill installed. It is downloaded when the theme is applied (npm install --theme=<theme>).';
+
 function updateSkills() {
   const repoRoot = path.resolve(__dirname, '..');
   const githubSkillsRoot = path.join(repoRoot, '.github', 'skills');
 
   if (!fs.existsSync(githubSkillsRoot)) {
-    console.log('No local skills installed. Run "npm run scaffold customize <theme>" to install.');
+    console.log(NO_SKILL_MESSAGE);
     process.exit(0);
   }
 
-  const installedDirs = fs.readdirSync(githubSkillsRoot, { withFileTypes: true });
-  const installedPlugins = installedDirs.filter((d) => d.isDirectory()).map((d) => d.name);
+  const installedPlugins = fs
+    .readdirSync(githubSkillsRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && d.name.startsWith(DESIGN_SYSTEM_SKILL_PREFIX))
+    .map((d) => d.name);
 
   if (!installedPlugins.length) {
-    console.log('No local skills installed. Run "npm run scaffold customize <theme>" to install.');
+    console.log(NO_SKILL_MESSAGE);
     process.exit(0);
   }
 
-  console.log('Updating installed local skills...\n');
+  console.log('Updating Canopée skills...\n');
 
   for (const plugin of installedPlugins) {
     const pluginSkillTargetPath = path.join(githubSkillsRoot, plugin);
     fetchPluginSkillFromRepo(plugin, pluginSkillTargetPath);
   }
 
-  console.log('\n✓ All skills updated successfully.');
+  console.log('\n✓ Canopée skills updated successfully.');
 }
 
 try {

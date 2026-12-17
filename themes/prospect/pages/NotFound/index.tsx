@@ -1,4 +1,4 @@
-import { ErrorPage, tagVariants } from '@axa-fr/canopee-react/{{theme}}';
+import { ErrorPage, tagVariants } from '@axa-fr/canopee-react/prospect';
 
 const headingProps = {
   title: 'Page introuvable',

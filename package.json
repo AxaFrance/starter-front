@@ -16,8 +16,8 @@
     "e2e:debug": "playwright test --debug --config ./config/playwright.config.ts",
     "lint": "oxlint --config ./config/.oxlintrc.json",
     "lint:styles": "stylelint \"src/**/*.{css,scss}\" \"themes/**/*.{css,scss}\" --config ./config/stylelint.config.js",
-    "format": "oxfmt --config ./config/.oxfmtrc.json --write",
-    "format:check": "oxfmt --config ./config/.oxfmtrc.json --check",
+    "format": "oxfmt --config ./config/.oxfmtrc.json --write \"!.github/skills/canopee-*/**\"",
+    "format:check": "oxfmt --config ./config/.oxfmtrc.json --check \"!.github/skills/canopee-*/**\"",
     "preview": "vite preview --config ./config/vite.config.ts",
     "preview:mock": "cross-env VITE_MSW=true vite preview --config ./config/vite.config.ts",
     "scaffold": "plop --plopfile ./config/plopfile.cjs",
@@ -29,7 +29,7 @@
   },
   "lint-staged": {
     "*.{js,cjs,mjs,ts,tsx,css,scss,md,json,yml,yaml,html}": [
-      "oxfmt --config ./config/.oxfmtrc.json --no-error-on-unmatched-pattern"
+      "oxfmt --config ./config/.oxfmtrc.json --no-error-on-unmatched-pattern \"!.github/skills/canopee-*/**\""
     ],
     "*.{ts,tsx,js,cjs,mjs}": [
       "oxlint --config ./config/.oxlintrc.json --fix"

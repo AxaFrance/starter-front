@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('client Header action remains available after returning home', async ({ page }) => {
+test('prospect Header action remains available after returning home', async ({ page }) => {
   page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/nonexistent-page');
 

@@ -24,9 +24,7 @@ Les scripts npm appellent explicitement ces fichiers via `--config` / `--plopfil
 
 Note: le plopfile dans `config/` charge les themes depuis `themes/` a la racine du projet et les copie dans `src/` a la racine.
 Si un dossier source de theme ou le dossier cible `src/` est introuvable, Plop affiche maintenant une erreur explicite.
-Pour `client` et `prospect`, le generateur compose la base partagee `themes/client-prospect`, puis applique l'overlay `themes/client` ou `themes/prospect` lorsqu'un fichier specifique existe. L'overlay est prioritaire.
-
-Les layouts et tests qui portent une decision UX propre a un univers doivent etre places dans l'overlay correspondant.
+Le starter propose deux themes, `prospect` et `distributeur`. Le generateur copie le dossier `themes/<theme>` correspondant ; les layouts, pages et tests propres a un univers y sont places.
 
 Pour le theme `prospect`, les specifications de parcours et le prompt de demonstration places dans `themes/prospect/features/` et `themes/prospect/.github/prompts/` sont copies respectivement dans `features/` et `.github/prompts/` a la racine du projet, et ne sont pas copies dans `src/`.
 
@@ -53,24 +51,24 @@ Lors d'une generation de parcours, l'agent `technical-implementation` ne modifie
 - `npm run scaffold` : lance Plop pour personnaliser les fichiers templates (mode contributeur uniquement).
 - `npm run install:contrib` : installe les dépendances en conservant les thèmes et scripts du starter.
 - `npm run verify:skills` : affiche les skills locaux installes dans `.github/skills`.
-- `npm run update:skills` : met a jour les skills installes depuis le dernier commit du repo Canopée.
+- `npm run update:skills` : met a jour les skills Canopée (`.github/skills/canopee-*`) depuis le dernier commit du repo `AxaFrance/design-system`. Les autres skills, comme `frontend-security-review`, appartiennent a ce starter et ne sont pas modifies.
 
 ## Personnalisation
 
-Le script `postinstall` lance la personnalisation uniquement quand le marqueur `.initialized` est present. Apres une personnalisation reussie, l'installation standard remplace ce README par la version allegee du theme, puis supprime `.git/`, `themes/`, `.github/workflows/`, `.github/pages/`, le script de fallback Pages dans `index.html` ainsi que les scripts internes de scaffolding et de postinstallation (`config/plopfile.cjs`, le hook `postinstall` et `config/postinstall-customize.cjs`). Le mode contributeur conserve ces fichiers.
+Le script `postinstall` lance la personnalisation uniquement quand le marqueur `.initialized` est present. Apres une personnalisation reussie, l'installation standard remplace ce README par la version allegee du theme (template `themes/README.md`, ou `{{theme}}` est remplace par le theme choisi), puis supprime `.git/`, `themes/`, `.github/workflows/`, `.github/pages/`, le script de fallback Pages dans `index.html` ainsi que les scripts internes de scaffolding et de postinstallation (`config/plopfile.cjs`, le hook `postinstall` et `config/postinstall-customize.cjs`). Le mode contributeur conserve ces fichiers.
 
 Si aucun theme n'est fourni, `npm install` laisse Plop demander le theme a appliquer dans le terminal.
 
 Pour une installation non interactive, il faut aussi fournir le theme a appliquer :
 
 ```bash
-npm install --theme=client
+npm install --theme=prospect
 ```
 
 Alternatives supportees :
 
-- ecrire `client`, `prospect` ou `distributeur` dans `.initialized`
-- ou definir `AXA_THEME=client` avant `npm install`
+- ecrire `prospect` ou `distributeur` dans `.initialized`
+- ou definir `AXA_THEME=prospect` avant `npm install`
 
 Le marqueur `.initialized` n'est supprime qu'apres une personnalisation reussie.
 
@@ -79,10 +77,10 @@ Le marqueur `.initialized` n'est supprime qu'apres une personnalisation reussie.
 La conservation des templates et des scripts de postinstallation est utile uniquement lorsque vous contribuez a ce starter (modification des templates, des tests E2E ou du scaffolding). Activez-la avec:
 
 ```bash
-npm run install:contrib -- --theme=client
+npm run install:contrib -- --theme=prospect
 ```
 
-L'equivalent npm est `npm install --keep-themes --theme=client`.
+L'equivalent npm est `npm install --keep-themes --theme=prospect`.
 
 Dans ce mode, le README complet du starter, `themes/`, `config/plopfile.cjs`, `config/postinstall-customize.cjs` et le script `postinstall` de `package.json` sont conserves. Vous pouvez ensuite regenerer un theme avec:
 
@@ -90,14 +88,14 @@ Dans ce mode, le README complet du starter, `themes/`, `config/plopfile.cjs`, `c
 npm run scaffold customize <theme>
 ```
 
-Pour un projet utilisant le starter, n'activez pas ce flag: l'installation standard retire ces fichiers internes apres la generation.
+Pour un projet utilisant le starter, n'activez pas ce flag: l'installation standard retire ces fichiers internes apres la generation. Le job `generated` de la CI verifie cette installation standard pour chaque theme.
 
 ## Outils de developpement
 
 - TypeScript 7 pour la vérification des types et le build.
 - Oxlint (`config/.oxlintrc.json`) pour le linting JS/TypeScript/React, y compris les regles des hooks et du React Compiler. Desactivation ciblee d'une regle : `// oxlint-disable-next-line <regle> -- <justification>`.
 - Stylelint pour le linting CSS/SCSS.
-- Oxfmt (`config/.oxfmtrc.json`) pour le formatage, compatible Prettier. `package-lock.json` et les fichiers ignores par `.gitignore` sont exclus.
+- Oxfmt (`config/.oxfmtrc.json`) pour le formatage, compatible Prettier. `package-lock.json` et les fichiers ignores par `.gitignore` sont exclus, ainsi que les skills Canopée telecharges dans `.github/skills/canopee-*` (exclusion passee en argument par les scripts `format`, `format:check` et lint-staged, car les `ignorePatterns` de `config/.oxfmtrc.json` sont relatifs au dossier `config/`).
 - PostCSS (`postcss-import`, `@csstools/postcss-global-data`, `postcss-preset-env`, `cssnano`) pour le pipeline CSS.
 - lint-staged pour formater (Oxfmt) et linter (Oxlint, Stylelint) automatiquement les fichiers modifies avant commit.
 - Husky pour les hooks Git (a initialiser une fois le depot Git cree).
@@ -162,7 +160,7 @@ Les plugins agent Canopée sont recuperes a la volee depuis le repo `AxaFrance/d
 
 Mapping applique automatiquement:
 
-- Theme `client` ou `prospect` -> plugin `canopee-prospect-client`
+- Theme `prospect` -> plugin `canopee-prospect-client` (ce plugin du Design System couvre aussi l'ancien theme Client, qui n'est plus propose par le starter)
 - Theme `distributeur` -> plugin `canopee-distributeur`
 
 Seul le plugin du theme choisi est telecharge localement.
@@ -235,7 +233,7 @@ Les tests end-to-end sont ecrits avec Playwright et testent le comportement reel
 
 ### Génération des tests E2E
 
-Les tests E2E **sont générés automatiquement à partir du thème sélectionné** lors de la personnalisation. Pour `client` et `prospect`, le générateur applique le même principe `base -> overlay` que pour les fichiers applicatifs.
+Les tests E2E **sont générés automatiquement à partir du thème sélectionné** lors de la personnalisation.
 
 ```bash
 npm run scaffold customize <theme>
@@ -248,8 +246,7 @@ Cela génère les tests E2E spécifiques au thème dans le dossier `/e2e/`.
 - Fichier de config: `config/playwright.config.ts`
 - Dossier des tests: `e2e/` (généré depuis `themes/<theme>/e2e/`)
 - Sources des tests:
-  - `themes/client-prospect/e2e/` (tests communs)
-  - `themes/client/e2e/` et `themes/prospect/e2e/` (surcharges propres à l'univers)
+  - `themes/prospect/e2e/`
   - `themes/distributeur/e2e/`
 - Navigateurs testes: Chromium, Firefox, WebKit
 - Viewports mobiles: Pixel 5, iPhone 12
@@ -294,10 +291,10 @@ La configuration Sonar est définie dans `sonar-project.properties`.
 
 ### SonarCloud dans la CI du starter
 
-Le job `sonar` de `.github/workflows/ci.yml` analyse le projet `axaguildev_starter-front` (organisation `axaguildev`) après la réussite des trois thèmes. Il s'exécute sur `main` et sur les PR issues du dépôt, mais pas sur celles venant de forks, qui n'ont pas accès au secret `SONAR_TOKEN`. Pour les PR Dependabot, le secret `SONAR_TOKEN` doit aussi être défini dans les secrets Dependabot du dépôt.
+Le job `sonar` de `.github/workflows/ci.yml` analyse le projet `axaguildev_starter-front` (organisation `axaguildev`) après la réussite des deux thèmes. Il s'exécute sur `main` et sur les PR issues du dépôt, mais pas sur celles venant de forks, qui n'ont pas accès au secret `SONAR_TOKEN`. Pour les PR Dependabot, le secret `SONAR_TOKEN` doit aussi être défini dans les secrets Dependabot du dépôt.
 
 - Chaque job de thème lance `npm run test:coverage`, puis `.github/workflows/scripts/remap-theme-coverage.cjs` rattache la couverture des fichiers générés dans `src/` à leurs modèles dans `themes/`.
-- Le job `sonar` installe les dépendances sans générer de thème, fusionne les trois rapports et analyse uniquement le code versionné.
+- Le job `sonar` installe les dépendances sans générer de thème, fusionne les deux rapports et analyse uniquement le code versionné.
 - L'organisation et la clé du projet sont passées par la CI : `sonar-project.properties` reste un modèle à compléter dans les projets générés.
 
 ## Tests d'accessibilité avec Axe Core
