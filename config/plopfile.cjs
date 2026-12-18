@@ -159,25 +159,18 @@ module.exports = function (plop) {
         console.warn(`Warning: Could not remove legacy skill path: ${err.message}`);
       }
 
-      // Copy e2e from theme to project root
+      // Keep shared E2E helpers at the root when switching themes.
       const e2eTargetPath = path.join(repoRoot, 'e2e');
-      const e2eSourcePaths = sourcePaths;
-      if (e2eSourcePaths.some((sourcePath) => fs.existsSync(path.join(sourcePath, 'e2e')))) {
-        try {
-          if (fs.existsSync(e2eTargetPath)) {
-            fs.rmSync(e2eTargetPath, { recursive: true, force: true });
-          }
-          for (const sourcePath of e2eSourcePaths) {
-            const e2eSourcePath = path.join(sourcePath, 'e2e');
-            if (fs.existsSync(e2eSourcePath)) {
-              copyDirRecursiveSync(e2eSourcePath, e2eTargetPath);
-            }
-          }
-          console.log(`✅ Tests E2E copiés depuis le thème ${answers.theme}`);
-        } catch (err) {
-          console.warn(`Warning: Could not copy e2e tests: ${err.message}`);
+      const themesRoot = path.join(repoRoot, 'themes');
+      const e2eSourcePath = path.join(themesRoot, answers.theme, 'e2e');
+      for (const spec of fs.globSync('*/e2e/**/*.spec.ts', { cwd: themesRoot })) {
+        const [, , ...relativeSpec] = spec.split(path.sep);
+        if (!fs.existsSync(path.join(e2eSourcePath, ...relativeSpec))) {
+          fs.rmSync(path.join(e2eTargetPath, ...relativeSpec), { force: true });
         }
       }
+      fs.cpSync(e2eSourcePath, e2eTargetPath, { recursive: true });
+      console.log(`✅ Tests E2E copiés depuis le thème ${answers.theme}`);
 
       for (const { source, target } of prospectResources) {
         copyTemplateDirRecursiveSync(

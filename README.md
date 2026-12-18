@@ -233,7 +233,8 @@ Les tests end-to-end sont ecrits avec Playwright et testent le comportement reel
 
 ### Génération des tests E2E
 
-Les tests E2E **sont générés automatiquement à partir du thème sélectionné** lors de la personnalisation.
+Les tests E2E propres au thème sont générés automatiquement lors de la personnalisation.
+Les scénarios d'accueil communs (`e2e/homeTests.ts`) et les types Axe (`e2e/types.ts`) sont conservés lors d'un changement de thème.
 
 ```bash
 npm run scaffold customize <theme>
@@ -244,7 +245,7 @@ Cela génère les tests E2E spécifiques au thème dans le dossier `/e2e/`.
 ### Configuration
 
 - Fichier de config: `config/playwright.config.ts`
-- Dossier des tests: `e2e/` (généré depuis `themes/<theme>/e2e/`)
+- Dossier des tests: `e2e/` (fichiers communs et tests copiés depuis `themes/<theme>/e2e/`)
 - Sources des tests:
   - `themes/prospect/e2e/`
   - `themes/distributeur/e2e/`
