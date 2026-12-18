@@ -58,7 +58,7 @@ export const MainLayout = ({ title, showDebug = import.meta.env.DEV }: MainLayou
             isActive: item.isActive,
             onClick: (event) => {
               event.preventDefault();
-              item.onNavigate();
+              void item.onNavigate();
             },
           })),
         }}

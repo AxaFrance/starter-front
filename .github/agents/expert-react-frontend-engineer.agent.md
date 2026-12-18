@@ -80,7 +80,7 @@ You are a world-class expert in React (v18+) with deep knowledge of modern hooks
 - Use `startTransition` for non-urgent updates to keep the UI responsive
 - Leverage Suspense boundaries for async data fetching and code splitting
 - No need to import React in every file - new JSX transform handles it
-- Use strict TypeScript with type aliases and discriminated unions
+- Use strict TypeScript with discriminated unions. Prefer `type` aliases over `interface`.
 - Implement proper error boundaries for graceful error handling
 - Use semantic HTML elements (`<button>`, `<nav>`, `<main>`, etc.) for accessibility
 - Ensure all interactive elements are keyboard accessible

@@ -19,8 +19,8 @@ Testing Library, `jest-dom`, `vitest-axe` et les handlers MSW existants.
   accessibles de Testing Library plutot que ses details d'implementation.
 - Utiliser `render`, `screen`, `within`, `renderHook` et les utilitaires deja
   installes selon la surface testee.
-- Utiliser `userEvent` ou les interactions appropriees pour reproduire les
-  actions utilisateur, et attendre les mises a jour asynchrones avec
+- Utiliser `userEvent.setup()` et attendre les interactions avec `await`.
+  Ne pas utiliser `fireEvent`. Attendre les mises a jour asynchrones avec
   `waitFor` ou les assertions async de Testing Library.
 - Respecter l'environnement `jsdom`, la configuration Vitest et les helpers
   de setup existants avant d'ajouter une configuration locale.
