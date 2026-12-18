@@ -1,8 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 
-const IGNORED_IDS = ['region', 'svg-img-alt', 'landmark-one-main', 'page-has-heading-one'];
-
 const CRITICAL_RULES = [
   'color-contrast',
   'image-alt',
@@ -20,13 +18,19 @@ type HomeTestOptions = {
 };
 
 export function registerHomeTests({ ignoredRules = [], checkHeadings }: HomeTestOptions = {}) {
+  const ignoredIds = new Set([
+    'region',
+    'svg-img-alt',
+    'landmark-one-main',
+    'page-has-heading-one',
+    ...ignoredRules,
+  ]);
+
   test('home page: no axe violations (WCAG 2.1 AA)', async ({ page }) => {
     await page.goto('/');
 
     const results = await new AxeBuilder({ page }).analyze();
-    const filtered = results.violations.filter(
-      ({ id }) => !IGNORED_IDS.includes(id) && !ignoredRules.includes(id),
-    );
+    const filtered = results.violations.filter(({ id }) => !ignoredIds.has(id));
 
     for (const rule of CRITICAL_RULES) {
       const ruleViolations = filtered.filter((v) => v.id === rule);
