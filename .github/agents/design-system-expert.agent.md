@@ -37,6 +37,14 @@ variantes réellement disponibles.
 3. Compare l'usage observé aux types installés. Signale explicitement toute API non documentée ou toute divergence de version.
 4. Vérifie que l'implémentation suit les comportements demandés par les spécifications sans proposer de contenu ou de contrôle supplémentaire.
 
+Pour un formulaire, vérifier notamment les slots de `FormLayout` (champs dans
+`Body`, actions directes dans `Footer`), le libellé unique et le rendu des
+erreurs. Pour `CardRadioGroup`, distinguer `position` et `cardStyle`. Pour
+`ValidPage`, vérifier si `linkProps` avec `children` fournit déjà l'action.
+Pour un lien d'apparence bouton, chercher l'API du thème installé plutôt que
+de supposer une `variant` ou de copier des classes Client. Ce sont des points
+à contrôler si pertinents, pas des composants obligatoires.
+
 ## Sortie obligatoire
 
 - Verdict : `PASS`, `FINDINGS` ou `NOT_APPLICABLE`.

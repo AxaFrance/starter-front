@@ -37,6 +37,30 @@ Pour le theme `prospect`, les specifications de parcours et le prompt de demonst
 
 Lors d'une generation de parcours, l'agent `technical-implementation` ne modifie jamais les specifications ni le dossier `themes/`. Il cree une page par dossier `src/pages/<NomPage>/`, sans `src/features`. Il limite les boucles a une vague de revues et deux cycles de correction ; la suite E2E complete et le build ne sont executes qu'une fois, a la fin.
 
+### Orchestration d'un parcours
+
+```mermaid
+flowchart TD
+    A[Critères et périmètre] --> B{Choix Canopée ?}
+    B -->|Oui| C[Une consultation groupée]
+    B -->|Non| D[Tests et code par tranche]
+    C --> D
+    D --> E[Contrôles ciblés]
+    E --> F[Une vague de revues utiles]
+    F --> G{Constats ?}
+    G -->|Oui| H[Corrections bornées et tests impactés]
+    G -->|Non| I[Validation finale]
+    H --> I
+    I --> J[Preuves et limites]
+```
+
+Seul [l'agent technique](.github/agents/technical-implementation.agent.md)
+écrit et exécute les commandes pendant le parcours. Les cinq réviseurs ont
+uniquement les outils de lecture et de recherche : pour faire modifier un test,
+utiliser l'agent technique. Les experts React, formulaires et requêtes restent
+utilisables séparément. Le budget de deux cycles est global, hors premier test
+rouge attendu. Sans sous-agents, ne charger que les guides utiles.
+
 ## Scripts disponibles
 
 - `npm run dev` : lance le serveur de developpement.
