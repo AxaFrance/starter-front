@@ -18,6 +18,9 @@ npm run dev
 
 - `npm run dev` : lance le serveur de développement.
 - `npm run dev:mock` : lance le serveur de développement avec les mocks activés (`VITE_MSW=true`).
+- `npm run typecheck` : vérifie les projets TypeScript applicatif et Vite sans bundle.
+- `npm run check:fast` : typage, lint JavaScript/TypeScript et vérification du format.
+- `npm run check` : ajoute les styles et les tests Vitest à `check:fast`. Pour livrer un parcours, compléter par `npm run e2e` et `npm run build`.
 - `npm run build` : compile TypeScript puis génère le build de production.
 - `npm run build:mock` : génère un build avec `VITE_MSW=true`.
 - `npm run preview` : prévisualise le build localement.
@@ -87,7 +90,7 @@ Privilégiez les tests E2E pour les parcours utilisateur et l'accessibilité ; g
 - Oxlint (`config/.oxlintrc.json`) pour le JavaScript/TypeScript/React. Désactivation ciblée : `// oxlint-disable-next-line <regle> -- <justification>`.
 - Stylelint (`config/stylelint.config.js`) pour le CSS/SCSS.
 - Oxfmt (`config/.oxfmtrc.json`) pour le formatage. Le skill Canopée téléchargé (`.github/skills/canopee-*`) n'est pas formaté, pour rester identique à sa source.
-- Husky et lint-staged formatent et lintent les fichiers modifiés avant chaque commit.
+- Après activation de Husky, lint-staged corrige les fichiers indexés en série (linters puis formatage) avant le commit. Seuls les échecs nécessitent une intervention. Sans commit, utiliser les contrôles explicites, pas un commit artificiel.
 
 ## Analyse Sonar
 

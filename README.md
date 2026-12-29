@@ -36,6 +36,9 @@ Lors d'une generation de parcours, l'agent `technical-implementation` ne modifie
 
 - `npm run dev` : lance le serveur de developpement.
 - `npm run dev:mock` : lance le serveur de developpement avec les mocks actives (`VITE_MSW=true`).
+- `npm run typecheck` : vérifie les projets TypeScript applicatif et Vite sans produire le bundle ni vérifier les specs Playwright.
+- `npm run check:fast` : typage, Oxlint et contrôle du format, après un lot cohérent.
+- `npm run check` : ajoute Stylelint et Vitest à `check:fast`, sans build ni E2E.
 - `npm run build` : compile TypeScript puis genere le build de production.
 - `npm run build:mock` : genere un build avec `VITE_MSW=true`.
 - `npm run preview` : previsualise le build localement.
@@ -431,6 +434,18 @@ Les violations rapportent:
 Le README doit etre mis a jour a chaque ajout ou modification de tooling (scripts, hooks Git, linting, formatage, tests, build, CI).
 
 ## Convention de commits
+
+Le hook `pre-commit` exécute les corrections des linters puis Oxfmt en série
+sur les fichiers indexés, sans journal de progression ni téléchargement d'outil.
+Cela évite deux écritures concurrentes sur le même fichier. Les erreurs restent
+bloquantes. `commit-msg` contrôle le message. Aucun hook n'appelle un modèle.
+Ne pas créer un commit pour déclencher la validation : les hooks sont absents
+de certains environnements et ne remplacent ni les commandes explicites ni la CI.
+
+Pendant le développement, préférer `npm test -- src/pages/Home` ou
+`npm run e2e -- e2e/Home --project=chromium`. Pour livrer un parcours complet,
+exécuter `npm run check`, `npm run e2e` et `npm run build` sans répéter
+individuellement les contrôles déjà inclus.
 
 Les messages de commit sont verifies automatiquement via le hook Git `commit-msg` (Husky + commitlint).
 
