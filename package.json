@@ -21,8 +21,8 @@
     "preview": "vite preview --config ./config/vite.config.ts",
     "preview:mock": "cross-env VITE_MSW=true vite preview --config ./config/vite.config.ts",
     "scaffold": "plop --plopfile ./config/plopfile.cjs",
-    "verify:skills": "node -e \"const fs=require('fs');const p='.github/skills';if(!fs.existsSync(p)){console.log('No local skills installed');process.exit(0);}const dirs=fs.readdirSync(p,{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name);if(!dirs.length){console.log('No local skills installed');process.exit(0);}console.log('Installed local skills:');for(const d of dirs) console.log('- '+d);\"",
-    "update:skills": "node ./config/update-skills.cjs",
+    "verify:skills": "node ./config/skills.cjs verify",
+    "update:skills": "node ./config/skills.cjs update",
     "postinstall": "node ./config/postinstall-customize.cjs",
     "prepare": "husky",
     "install:contrib": "AXA_KEEP_THEMES=true npm install"

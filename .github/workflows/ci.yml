@@ -37,6 +37,8 @@ jobs:
       - name: Install (${{ matrix.theme }})
         run: npm ci --theme=${{ matrix.theme }}
 
+      - run: node --test .github/workflows/scripts/skills.test.cjs
+      - run: npm run verify:skills
       - run: npm run lint
       - run: npm run lint:styles
       - run: npm run format:check
@@ -118,6 +120,7 @@ jobs:
             exit 1
           fi
 
+      - run: npm run verify:skills
       - run: npm run lint
       - run: npm run lint:styles
       - run: npm run format:check

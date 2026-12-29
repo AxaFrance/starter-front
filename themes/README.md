@@ -32,8 +32,8 @@ npm run dev
 - `npm run e2e` : exécute les tests E2E avec Playwright.
 - `npm run e2e:ui` : lance Playwright avec l'interface interactive.
 - `npm run e2e:debug` : lance Playwright en mode debug.
-- `npm run verify:skills` : affiche les skills installés dans `.github/skills/`.
-- `npm run update:skills` : met à jour le skill Canopée (`.github/skills/canopee-*`) depuis le dépôt du Design System. Les autres skills ne sont pas modifiés.
+- `npm run verify:skills` : contrôle hors ligne le thème, les entrées des skills, les références Canopée et la révision.
+- `npm run update:skills` : réinstalle explicitement le skill du thème à la révision fixée dans `config/skills.cjs`, sans toucher au skill de sécurité. Une ancienne installation sans `.revision` doit être réinstallée une fois.
 
 ## Structure du projet
 
