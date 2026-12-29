@@ -1,5 +1,7 @@
 # Starter React + TypeScript
 
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=AxaFrance_starter-front2&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=AxaFrance_starter-front2)
+
 Base de projet React avec Vite, TypeScript et outillage de qualite.
 
 Utilisez Node.js 22.22.3 ou plus recent dans la branche 22 (comme en CI), 24.15.0 ou plus recent dans la branche 24, ou Node.js 26 et plus.
@@ -292,7 +294,7 @@ La configuration Sonar est définie dans `sonar-project.properties`.
 
 ### SonarCloud dans la CI du starter
 
-Le job `sonar` de `.github/workflows/ci.yml` analyse le projet `axaguildev_starter-front` (organisation `axaguildev`) après la réussite des deux thèmes. Il s'exécute sur `main` et sur les PR issues du dépôt, mais pas sur celles venant de forks, qui n'ont pas accès au secret `SONAR_TOKEN`. Pour les PR Dependabot, le secret `SONAR_TOKEN` doit aussi être défini dans les secrets Dependabot du dépôt.
+Le job `sonar` de `.github/workflows/ci.yml` analyse le projet `AxaFrance_starter-front2` (organisation `axaguildev`) après la réussite des deux thèmes. Il s'exécute sur `main` et sur les PR issues du dépôt, mais pas sur celles venant de forks, qui n'ont pas accès au secret `SONAR_TOKEN`. Pour les PR Dependabot, le secret `SONAR_TOKEN` doit aussi être défini dans les secrets Dependabot du dépôt.
 
 - Chaque job de thème lance `npm run test:coverage`, puis `.github/workflows/scripts/remap-theme-coverage.cjs` rattache la couverture des fichiers générés dans `src/` à leurs modèles dans `themes/`.
 - Le job `sonar` installe les dépendances sans générer de thème, fusionne les deux rapports et analyse uniquement le code versionné.

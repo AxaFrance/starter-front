@@ -160,7 +160,7 @@ jobs:
         with:
           args: >
             -Dsonar.organization=axaguildev
-            -Dsonar.projectKey=axaguildev_starter-front
+            -Dsonar.projectKey=AxaFrance_starter-front2
             -Dsonar.javascript.lcov.reportPaths=coverage/lcov-prospect.info,coverage/lcov-distributeur.info
 
   ci-ok:
