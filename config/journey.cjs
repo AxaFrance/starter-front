@@ -1,24 +1,13 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
+const { detectTheme } = require('./skills.cjs');
 
 function architecture(root) {
   if (fs.existsSync(path.join(root, 'src/features'))) {
     throw new Error('src/features interdit : créer les pages dans src/pages/.');
   }
-  const themes = new Set();
-  for (const file of fs.globSync('src/**/*.{ts,tsx,js,jsx,css,scss}', { cwd: root })) {
-    const text = fs.readFileSync(path.join(root, file), 'utf8');
-    for (const match of text.matchAll(
-      /['"]@axa-fr\/canopee-(?:react|css)\/(prospect|distributeur|client)\b/g,
-    )) {
-      themes.add(match[1]);
-    }
-  }
-  if (themes.size !== 1 || themes.has('client')) {
-    throw new Error(`Imports Canopée absents ou incompatibles : ${[...themes].join(', ')}`);
-  }
-  return [...themes][0];
+  return detectTheme(path.join(root, 'src'));
 }
 
 function snapshot(root, source) {

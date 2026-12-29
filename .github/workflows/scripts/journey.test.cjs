@@ -20,7 +20,7 @@ test('compare the actual initial specs, reject replacement and allow recovery', 
   fs.writeFileSync(spec, 'draft');
   run(root, 'check');
   fs.writeFileSync(path.join(root, 'src/new.tsx'), "import '@axa-fr/canopee-react/distributeur';");
-  assert.throws(() => run(root, 'architecture'), /incompatibles/);
+  assert.throws(() => run(root, 'architecture'), /ambigu/);
   fs.mkdirSync(path.join(root, 'src/features'));
   assert.throws(() => run(root, 'architecture'), /interdit/);
 });
