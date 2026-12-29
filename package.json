@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "vite --config ./config/vite.config.ts",
     "dev:mock": "cross-env VITE_MSW=true vite --config ./config/vite.config.ts",
+    "typecheck": "tsc -b",
+    "check:fast": "npm run typecheck && npm run lint && npm run format:check",
+    "check": "npm run check:fast && npm run lint:styles && npm test",
     "build": "tsc -b && vite build --config ./config/vite.config.ts",
     "build:mock": "cross-env VITE_MSW=true tsc -b && vite build --config ./config/vite.config.ts",
     "test": "vitest run --config ./config/vite.config.ts",
@@ -28,14 +31,14 @@
     "install:contrib": "AXA_KEEP_THEMES=true npm install"
   },
   "lint-staged": {
-    "*.{js,cjs,mjs,ts,tsx,css,scss,md,json,yml,yaml,html}": [
-      "oxfmt --config ./config/.oxfmtrc.json --no-error-on-unmatched-pattern \"!.github/skills/canopee-*/**\""
-    ],
     "*.{ts,tsx,js,cjs,mjs}": [
       "oxlint --config ./config/.oxlintrc.json --fix"
     ],
     "*.{css,scss}": [
       "stylelint --config ./config/stylelint.config.js --fix"
+    ],
+    "*.{js,cjs,mjs,ts,tsx,css,scss,md,json,yml,yaml,html}": [
+      "oxfmt --config ./config/.oxfmtrc.json --no-error-on-unmatched-pattern \"!.github/skills/canopee-*/**\""
     ]
   },
   "dependencies": {
