@@ -283,6 +283,12 @@ test('should load the home page', async ({ page }) => {
 - Support multi-navigateur et multi-viewport.
 - Tests **generés et maintenus par thème** pour une meilleure pertinence.
 
+## Évaluer une génération IA
+
+Le [banc indépendant](.github/workflows/benchmarks/README.md) décrit six
+scénarios et fournit cinq tests Playwright pour vérifier une démo Prospect
+générée dans un autre espace. Il n'est pas livré dans l'application finalisée.
+
 ## Analyse Sonar
 
 La configuration Sonar est définie dans `sonar-project.properties`.
