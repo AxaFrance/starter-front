@@ -8,6 +8,11 @@ Utilisez Node.js 22.22.3 ou plus recent dans la branche 22 (comme en CI), 24.15.
 
 ## Organisation des configurations
 
+Pour les assistants de code, [AGENTS.md](AGENTS.md) distingue contribution au
+starter et développement applicatif. Copilot et Claude disposent de points
+d'entrée légers vers ce même socle. Pour un autre assistant, fournir ce fichier
+explicitement si son chargement automatique n'est pas pris en charge.
+
 Les fichiers de configuration du projet sont centralises dans `config/`.
 
 - `config/vite.config.ts`

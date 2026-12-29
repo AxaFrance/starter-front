@@ -37,6 +37,10 @@ npm run dev
 
 ## Structure du projet
 
+Pour les assistants de code, le socle commun est dans [AGENTS.md](AGENTS.md).
+Si votre outil ne le charge pas, demandez-lui de le lire en mode « parcours
+applicatif ». Les consignes complémentaires sont sélectionnées par type de fichier.
+
 - `src/main.tsx` : point d'entrée (React Query, mocks MSW, routeur).
 - `src/routing/` : chemins de l'application (`appRoutes.ts`) et routeur (`router.tsx`).
 - `src/layouts/MainLayout/` : layout principal et navigation.
