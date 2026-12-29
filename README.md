@@ -4,6 +4,10 @@
 
 Base de projet React avec Vite, TypeScript et outillage de qualite.
 
+**Créer un parcours avec un assistant** : après personnalisation, suivez le
+[guide illustré](docs/parcours.md) pour essayer la démo Prospect ou préparer
+votre propre spécification sur les deux thèmes.
+
 Utilisez Node.js 22.22.3 ou plus recent dans la branche 22 (comme en CI), 24.15.0 ou plus recent dans la branche 24, ou Node.js 26 et plus.
 
 ## Organisation des configurations

@@ -6,6 +6,10 @@ Utilisez Node.js 22.22.3 ou plus récent dans la branche 22, 24.15.0 ou plus ré
 
 ## Premiers pas
 
+Pour générer un parcours complet après les premiers pas, suivez le
+[guide illustré](docs/parcours.md) : préparation guidée, modèle de
+spécification, lancement et vérification du résultat.
+
 L'installation a retiré les métadonnées Git du starter. Créez votre dépôt, puis activez les hooks Git :
 
 ```bash
