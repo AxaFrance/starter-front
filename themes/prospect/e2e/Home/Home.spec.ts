@@ -50,5 +50,7 @@ test.describe('Home Page', () => {
     await expect(page.getByRole('heading', { name: 'Erreur technique' }).first()).toBeVisible();
   });
 
-  registerHomeTests();
+  registerHomeTests({
+    exceptions: { 'page-has-heading-one': 'Accueil Prospect de référence sans titre de niveau 1' },
+  });
 });

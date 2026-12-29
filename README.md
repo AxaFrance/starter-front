@@ -306,129 +306,36 @@ Le job `sonar` de `.github/workflows/ci.yml` analyse le projet `AxaFrance_starte
 
 ## Tests d'accessibilité avec Axe Core
 
-Les tests d'accessibilite sont autom atisés avec `@axe-core/playwright`, qui integre l'outil Axe d'Accessibility Labs.
+`npm run e2e -- --project=chromium -g axe` exécute les analyses intégrées
+aux specs Home, ErrorPage et NotFound du thème. Retirez `--project=chromium`
+pour couvrir les cinq projets.
 
-### Installation
+[expectAccessible](e2e/accessibility.ts) bloque `critical` et `serious` par
+défaut. L'accueil garde le mode strict (tous les impacts). Les exceptions
+historiques restantes sont limitées aux pages concernées : régions de l'accueil,
+titre de niveau 1 de l'accueil Prospect et pictogramme SVG d'erreur Canopée
+Prospect. Les réexaminer à chaque évolution du Design System.
 
-`@axe-core/playwright` est deja installee (`v4.12.1+`). Pour verifier:
+Pour une nouvelle page, attendre un élément caractéristique, puis appeler
+`await expectAccessible(page)` sur les états utiles, notamment après validation
+invalide. Tester aussi le clavier, le focus et les annonces. Une analyse
+automatique ne certifie pas la conformité WCAG.
 
-```bash
-npm list @axe-core/playwright
-```
+## Contrôles de génération
 
-### API AxeBuilder
-
-L'API principale est la classe `AxeBuilder` avec une interface fluide pour configurer et executer les analyses:
-
-```typescript
-import { AxeBuilder } from '@axe-core/playwright';
-
-// Analyse basique - tous les problemes
-const results = await new AxeBuilder({ page }).analyze();
-expect(results.violations).toHaveLength(0);
-
-// Avec standards WCAG specifiques
-const wcag2aResults = await new AxeBuilder({ page }).withStandards('wcag2a').analyze();
-
-const wcag2aaResults = await new AxeBuilder({ page }).withStandards('wcag2aa').analyze();
-```
-
-### Filtrage par impact
-
-Les violations possedent des niveaux d'impact: `critical`, `serious`, `moderate`, `minor`.
-
-```typescript
-const results = await new AxeBuilder({ page }).analyze();
-
-// Filtrer par impact
-const criticalViolations = results.violations.filter((v) => v.impact === 'critical');
-const seriousViolations = results.violations.filter((v) => v.impact === 'serious');
-
-// Assertions personalisees
-expect(criticalViolations).toHaveLength(0);
-if (seriousViolations.length > 0) {
-  console.log('Violations serieuses detectees:', seriousViolations);
-}
-```
-
-### Filtrage par regle (impact et ID)
-
-Certains composants tiers peuvent avoir des violations heritees. Pour les ignorer:
-
-```typescript
-const results = await new AxeBuilder({ page }).analyze();
-
-// Exclure les violations pour une regle specifique
-const filtered = results.violations.filter((v) => v.id !== 'svg-img-alt' && v.impact !== 'minor');
-
-expect(filtered).toHaveLength(0);
-```
-
-### Fichiers de test d'accessibilite
-
-Deux ensembles de tests couvrent l'accessibilite:
-
-#### 1. `e2e/accessibility.spec.ts` (17 tests par navigateur)
-
-Tests standards pour WCAG 2.1 Level A et AA:
-
-- Violations generales sur home et 404
-- Contraste de couleur
-- Etiquettes de formulaire
-- Attributs ARIA
-- Hierarchie des headings
-- Textes alternatifs d'images
-- Accessibilite des liens
-- Accessibilite des boutons
-- Visibilite du focus
-- Headings vides
-- Attribut `lang`
-- Meta viewport
-- Titre du document
-
-```bash
-npm run e2e -- e2e/accessibility.spec.ts
-```
-
-#### 2. `e2e/axe-core.spec.ts` (20+ tests par navigateur)
-
-Analyse detaillee avec groupage et rapports:
-
-- Groupage des violations par impact et regle
-- Tests specifiques pour la page d'erreur
-- Detection des balises semantiques
-- Verification de la structure des formulaires
-- Validation de l'ordre de tabulation
-- Analyse des contrastes avances
-- Rapports d'impact critique
-
-```bash
-npm run e2e -- e2e/axe-core.spec.ts
-```
-
-### Execution
-
-- Tous les tests E2E: `npm run e2e`
-- Interface interactive: `npm run e2e:ui`
-- Mode debug: `npm run e2e:debug`
-
-### Resultats
-
-Les violations rapportent:
-
-- `id`: Identifiant unique de la regle Axe (ex. `color-contrast`, `image-alt`)
-- `impact`: Niveau de severite (`critical`, `serious`, `moderate`, `minor`)
-- `message`: Description du probleme
-- `nodes`: Elements HTML affectes
-- `tags`: Etiquettes (ex. `wcag2a`, `wcag2aa`)
-
-### Standards supportes
-
-- `wcag2a`: WCAG 2.1 Level A
-- `wcag2aa`: WCAG 2.1 Level AA
-- `wcag21a`: WCAG 2.1 Level A (alias)
-- `wcag21aa`: WCAG 2.1 Level AA (alias)
-- `best-practice`: Recommandations hors WCAG
+- `npm run check:architecture` : refuse `src/features`, les imports de thèmes
+  mélangés, absents ou Client. Contrôle statique des références littérales.
+- Avant la première écriture : `npm run journey:start -- features/specifications.md`.
+  Toutes les spécifications de `features/` et le fichier fourni sont protégés
+  par comparaison d'empreintes, même sans dépôt Git. Rassembler les renvois
+  dans `features/` ; les autres dossiers ne sont pas parcourus.
+- Après la dernière modification : `npm run journey:check`. La comparaison
+  vérifie également l'architecture et le thème. En cas d'écart, examiner le
+  diff avec l'utilisateur, ne pas écraser son travail. Le témoin local
+  `node_modules/.tmp/journey.json` est conservé en cas d'échec et supprimé au
+  succès. Une seule génération à la fois ; après abandon, supprimer uniquement
+  ce témoin après revue humaine. Ce contrôle détecte les écarts, il ne bloque
+  pas les écritures.
 
 ## Maintenance du README
 

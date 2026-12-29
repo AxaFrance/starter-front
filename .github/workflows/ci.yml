@@ -54,6 +54,8 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+      - run: node --test .github/workflows/scripts/journey.test.cjs
+      - run: npm run check:architecture
       - run: npm run build
 
       - name: Get Playwright version
@@ -125,6 +127,7 @@ jobs:
       - run: npm run lint:styles
       - run: npm run format:check
       - run: npm test
+      - run: npm run check:architecture
       - run: npm run build
 
   sonar:

@@ -21,6 +21,8 @@ npm run dev
 - `npm run build` : compile TypeScript puis génère le build de production.
 - `npm run build:mock` : génère un build avec `VITE_MSW=true`.
 - `npm run preview` : prévisualise le build localement.
+- `npm run check:architecture` : vérifie les imports Canopée et l'absence de `src/features`.
+- `npm run journey:start -- features/specifications.md` puis `npm run journey:check` : encadrent les écritures de l'assistant et comparent le thème, les fichiers de `features/` et l'entrée fournie. En cas d'échec, relire le diff sans écraser le témoin `node_modules/.tmp/journey.json` ; il disparaît au succès.
 - `npm run preview:mock` : prévisualise le build avec `VITE_MSW=true`.
 - `npm run lint` : exécute Oxlint.
 - `npm run lint:styles` : exécute Stylelint sur les fichiers CSS/SCSS.
@@ -81,7 +83,7 @@ Les formulaires utilisent `react-hook-form` avec des schémas `zod` (`@hookform/
 
 - Tests unitaires : Vitest et Testing Library (`jsdom`), configurés dans `config/vite.config.ts` et `config/setupTest.ts`.
 - Tests E2E : Playwright (`config/playwright.config.ts`) sur Chromium, Firefox, WebKit, Pixel 5 et iPhone 12. Le serveur de test est lancé avec `npm run dev:mock` sur le port `5174` (modifiable avec `PLAYWRIGHT_PORT`).
-- Accessibilité : les specs E2E analysent les pages avec `@axe-core/playwright`.
+- Accessibilité : `npm run e2e -- -g axe` analyse accueil et erreurs. Attendez l'état visible puis utilisez `await expectAccessible(page)` depuis `e2e/accessibility.ts` pour bloquer les violations `critical` et `serious`, y compris sur les états dynamiques. Complétez par le clavier et le focus.
 
 Privilégiez les tests E2E pour les parcours utilisateur et l'accessibilité ; gardez les tests unitaires légers.
 
