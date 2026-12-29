@@ -20,7 +20,6 @@ test.describe('Home Page', () => {
   });
 
   registerHomeTests({
-    ignoredRules: ['heading-order'],
     checkHeadings: async (page) => {
       await expect(page.getByRole('heading', { level: 1, name: 'Accueil' })).toBeVisible();
       await expect(page.getByRole('heading', { level: 2, name: 'Home' })).toBeVisible();
