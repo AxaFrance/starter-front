@@ -14,7 +14,7 @@ function snapshot(root, source) {
   const files = new Set(fs.globSync('features/**/*', { cwd: root }));
   if (source) files.add(source);
   const entries = [];
-  for (const file of [...files].sort()) {
+  for (const file of [...files].sort((a, b) => a.localeCompare(b, 'fr'))) {
     const absolute = path.resolve(root, file);
     if (!fs.statSync(absolute).isFile()) continue;
     entries.push([file, createHash('sha256').update(fs.readFileSync(absolute)).digest('hex')]);
@@ -44,5 +44,6 @@ function run(root, mode, source) {
   }
 }
 
-if (require.main === module) run(path.resolve(__dirname, '..'), process.argv[2], process.argv[3]);
+if (require.main?.filename === __filename)
+  run(path.resolve(__dirname, '..'), process.argv[2], process.argv[3]);
 module.exports = { run };
