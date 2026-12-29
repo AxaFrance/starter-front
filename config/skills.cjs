@@ -9,16 +9,18 @@ const skills = path.join(root, '.github', 'skills');
 
 function detectTheme(directory) {
   const themes = new Set();
-  for (const file of fs.globSync('**/*.{ts,tsx,css,scss}', { cwd: directory })) {
+  for (const file of fs.globSync('**/*.{ts,tsx,js,jsx,css,scss}', { cwd: directory })) {
     const text = fs.readFileSync(path.join(directory, file), 'utf8');
     for (const match of text.matchAll(
-      /@axa-fr\/canopee-(?:react|css)\/(prospect|distributeur)\b/g,
+      /['"]@axa-fr\/canopee-(?:react|css)\/(prospect|distributeur|client)\b/g,
     )) {
       themes.add(match[1]);
     }
   }
-  if (themes.size !== 1) {
-    throw new Error('Thème Canopée absent ou ambigu dans src/. Vérifiez la personnalisation.');
+  if (themes.size !== 1 || themes.has('client')) {
+    throw new Error(
+      `Thème Canopée absent, ambigu ou non supporté dans src/ : ${[...themes].join(', ')}`,
+    );
   }
   return [...themes][0];
 }
