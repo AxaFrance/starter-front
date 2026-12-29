@@ -1,30 +1,6 @@
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
-const { execSync } = require('node:child_process');
-
-function copyDirRecursiveSync(src, dest) {
-  try {
-    fs.mkdirSync(dest, { recursive: true });
-
-    for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
-      const srcPath = path.join(src, entry.name);
-      const destPath = path.join(dest, entry.name);
-
-      if (entry.isDirectory()) {
-        copyDirRecursiveSync(srcPath, destPath);
-      } else {
-        try {
-          fs.copyFileSync(srcPath, destPath);
-        } catch (err) {
-          console.warn(`Warning: Could not copy ${srcPath} to ${destPath}: ${err.message}`);
-        }
-      }
-    }
-  } catch (err) {
-    console.warn(`Warning: Could not process directory ${src}: ${err.message}`);
-  }
-}
+const { installSkill, plugins } = require('./skills.cjs');
 
 function replaceTemplateTokens(value, replacements) {
   return Object.entries(replacements).reduce(
@@ -66,30 +42,6 @@ function copyTemplateDirRecursiveSync(src, dest, replacements, shouldSkip) {
   }
 }
 
-function fetchPluginSkillFromRepo(skillPlugin, pluginSkillTargetPath) {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'canopee-plugin-'));
-  const remoteRepo = 'https://github.com/AxaFrance/design-system.git';
-  const sparsePath = `plugins/${skillPlugin}/skills/${skillPlugin}`;
-
-  try {
-    execSync(`git clone --depth 1 --filter=blob:none --sparse ${remoteRepo} "${tempDir}"`, {
-      stdio: 'ignore',
-    });
-    execSync(`git -C "${tempDir}" sparse-checkout set "${sparsePath}"`, { stdio: 'ignore' });
-
-    const pluginSkillSourcePath = path.join(tempDir, sparsePath);
-
-    if (!fs.existsSync(pluginSkillSourcePath)) {
-      throw new Error(`Theme plugin skill folder not found in remote repository: ${sparsePath}`);
-    }
-
-    fs.rmSync(pluginSkillTargetPath, { recursive: true, force: true });
-    copyDirRecursiveSync(pluginSkillSourcePath, pluginSkillTargetPath);
-  } finally {
-    fs.rmSync(tempDir, { recursive: true, force: true });
-  }
-}
-
 module.exports = function (plop) {
   plop.setGenerator('customize', {
     description: 'Copie le NotFound selon le theme AXA',
@@ -106,8 +58,7 @@ module.exports = function (plop) {
     ],
     actions(answers) {
       const repoRoot = path.resolve(plop.getPlopfilePath(), '..');
-      const skillPlugin =
-        answers.theme === 'distributeur' ? 'canopee-distributeur' : 'canopee-prospect-client';
+      const skillPlugin = plugins[answers.theme];
       const sourcePaths = [path.join(repoRoot, 'themes', answers.theme)];
       const prospectResources =
         answers.theme === 'prospect'
@@ -124,7 +75,6 @@ module.exports = function (plop) {
           : [];
       const targetPath = path.join(repoRoot, 'src');
       const githubSkillsRoot = path.join(repoRoot, '.github', 'skills');
-      const pluginSkillTargetPath = path.join(githubSkillsRoot, skillPlugin);
 
       const legacySkillPath =
         skillPlugin === 'canopee-distributeur'
@@ -147,8 +97,7 @@ module.exports = function (plop) {
         throw new Error(`Target src folder not found: ${targetPath}`);
       }
 
-      fs.mkdirSync(githubSkillsRoot, { recursive: true });
-      fetchPluginSkillFromRepo(skillPlugin, pluginSkillTargetPath);
+      installSkill(answers.theme);
 
       // Safely remove legacy skill path if it exists
       try {

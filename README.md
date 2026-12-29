@@ -52,8 +52,8 @@ Lors d'une generation de parcours, l'agent `technical-implementation` ne modifie
 - `npm run e2e:debug` : lance Playwright en mode debug.
 - `npm run scaffold` : lance Plop pour personnaliser les fichiers templates (mode contributeur uniquement).
 - `npm run install:contrib` : installe les dépendances en conservant les thèmes et scripts du starter.
-- `npm run verify:skills` : affiche les skills locaux installes dans `.github/skills`.
-- `npm run update:skills` : met a jour les skills Canopée (`.github/skills/canopee-*`) depuis le dernier commit du repo `AxaFrance/design-system`. Les autres skills, comme `frontend-security-review`, appartiennent a ce starter et ne sont pas modifies.
+- `npm run verify:skills` : vérifie hors ligne le thème, les entrées des skills, les références Canopée et la révision installée après personnalisation.
+- `npm run update:skills` : réinstalle le skill Canopée à la révision fixée dans [skills.cjs](config/skills.cjs). Pour changer de version, réviser le SHA en PR avec les types installés et les deux thèmes. Ne pas mettre à jour avant chaque génération.
 
 ## Personnalisation
 
