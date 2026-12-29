@@ -53,6 +53,9 @@ Selon le thème, `features/` et `.github/prompts/` contiennent aussi des spécif
 
 ## Design System Canopée
 
+Pour une installation Git hors des emplacements système habituels, définir
+`AXA_GIT_EXECUTABLE` avec un chemin absolu avant la mise à jour du skill.
+
 - Importez les composants depuis `@axa-fr/canopee-react/{{theme}}`.
 - Le skill Canopée du thème est installé dans `.github/skills/`. Vérifiez sa présence avec `npm run verify:skills` et mettez-le à jour avec `npm run update:skills`.
 - L'agent `design-system-expert` vérifie la conformité des composants, props et variantes utilisés.

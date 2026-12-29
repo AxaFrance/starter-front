@@ -56,13 +56,21 @@ function verify(directory, theme) {
 
 function installSkill(theme) {
   if (!Object.hasOwn(plugins, theme)) throw new Error(`Thème inconnu : ${theme}`);
+  const executable =
+    process.env.AXA_GIT_EXECUTABLE ??
+    (process.platform === 'win32'
+      ? path.join(process.env.ProgramFiles, 'Git', 'cmd', 'git.exe')
+      : '/usr/bin/git');
+  if (!path.isAbsolute(executable) || !fs.existsSync(executable)) {
+    throw new Error('Indiquez le chemin absolu de Git via AXA_GIT_EXECUTABLE.');
+  }
   const name = plugins[theme];
   const target = path.join(skills, name);
   const source = `plugins/${name}/skills/${name}`;
   fs.mkdirSync(skills, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(skills, '.install-'));
   const backup = path.join(tmp, 'previous');
-  const git = (...args) => execFileSync('git', args, { cwd: tmp, stdio: 'inherit' });
+  const git = (...args) => execFileSync(executable, args, { cwd: tmp, stdio: 'inherit' });
   try {
     git('init', '--quiet');
     git('remote', 'add', 'origin', 'https://github.com/AxaFrance/design-system.git');
@@ -87,7 +95,7 @@ function installSkill(theme) {
   }
 }
 
-if (require.main === module) {
+if (require.main?.filename === __filename) {
   const theme = detectTheme(path.join(root, 'src'));
   if (process.argv[2] === 'update') installSkill(theme);
   else if (process.argv[2] !== 'verify') throw new Error('Commande attendue : verify ou update');

@@ -167,6 +167,10 @@ Mapping applique automatiquement:
 
 Seul le plugin du theme choisi est telecharge localement.
 
+Le téléchargement utilise `/usr/bin/git` ou `Git\cmd\git.exe` sous Program Files
+sur Windows. Pour une autre installation, définir `AXA_GIT_EXECUTABLE` avec le
+chemin absolu de votre exécutable Git de confiance.
+
 Verification rapide:
 
 - `npm run verify:skills`
